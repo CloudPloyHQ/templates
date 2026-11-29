@@ -38,6 +38,15 @@ curl:8.23.0 docker.io/curlimages/curl:8.23.0@sha256:3fb7e13e5d179a845c97d78204f3
 # Nixpacks build image for Node, Python, Ruby and other non-PHP apps (Nixpacks 1.41.0 default,
 # src/nixpacks/images.rs UBUNTU_BASE_IMAGE). brain passes it with --json-plan buildImage.
 nixpacks:ubuntu-1745885067 ghcr.io/railwayapp/nixpacks:ubuntu-1745885067@sha256:d45c89d80e13d7ad0fd555b5130f22a866d9dd10e861f589932303ef2314c7de
+# Nixpacks run images (start.runImage): ubuntu:noble for Go and Rust, eclipse-temurin per JDK for
+# Scala (Nixpacks 1.41.0 src/providers). brain maps them in --json-plan behind nixpacks_run_image_mirror.
+ubuntu:noble public.ecr.aws/docker/library/ubuntu:noble@sha256:562111b88caa79c71391c0c4d3c2114a7d5c35915c20561fd893cb1e07929e6b
+eclipse-temurin:21.0.1_12-jre-jammy public.ecr.aws/docker/library/eclipse-temurin:21.0.1_12-jre-jammy@sha256:6b234f2165f7836771a0377ac62efa94da4c6234f9fbda1980ebb5a5b7191f89
+eclipse-temurin:20.0.2_9-jre-jammy public.ecr.aws/docker/library/eclipse-temurin:20.0.2_9-jre-jammy@sha256:daf3261fc50d7620cb9225415ad0d3da7d23fee903927c96893c42019b8ffb1c
+eclipse-temurin:19.0.2_7-jre-jammy public.ecr.aws/docker/library/eclipse-temurin:19.0.2_7-jre-jammy@sha256:01835b7650faba7bbd6187d0a1c09fa963d06b8fbac5e2d4b3f00731e69c865c
+eclipse-temurin:17.0.9_9-jre-jammy public.ecr.aws/docker/library/eclipse-temurin:17.0.9_9-jre-jammy@sha256:6303ff873f75b00b224f1e0c5dbd9befd121288faad46d9c399a04a8cef628f3
+eclipse-temurin:11.0.21_9-jre-jammy public.ecr.aws/docker/library/eclipse-temurin:11.0.21_9-jre-jammy@sha256:2985430a4269dfe533185e00f10c5d8c277fbe3d4fd6ab95bb900012f6d9ff91
+eclipse-temurin:8u392-b08-jre-jammy public.ecr.aws/docker/library/eclipse-temurin:8u392-b08-jre-jammy@sha256:ca826ed4a1b754b3abfd6695061c03927fea0986c7a1c83edb1595f6af9e5c37
 
 # Railpack 0.44.0 (brain flag builder_railpack): the BuildKit frontend, and the builder and
 # runtime images its plans name (tags follow the mise version compiled into the release).
