@@ -8,7 +8,7 @@ servers, in the open.
   detected, default port, start command, placeholders).
 - **App templates**: `apps/<id>/template.json`, one folder per one-click app (WordPress,
   Ghost, n8n, Uptime Kuma, Umami, Metabase, Directus, NocoDB, Grafana, Gitea, SearXNG, Memos,
-  DocuSeal). An app from a template runs a pinned image with no build, an
+  DocuSeal, Listmonk). An app from a template runs a pinned image with no build, an
   optional database and lasting volume, and an optional one-time setup.
 - **Images**: `images.txt` pins every third-party image CloudPloy runs (the PHP base,
   Composer, Traefik, Postgres, MySQL, Valkey and the one-click app images). A daily workflow
@@ -76,6 +76,8 @@ digest in the package, so servers pinned to it can still pull it.
    | `volume` | no | absolute path of one lasting volume; the app then runs one copy |
    | `database` | no | `postgres`, `mysql` or `redis`: made with the app, linked, deleted with it |
    | `env` | no | variables CloudPloy owns for the app |
+   | `command` | no | the container's command as a list of words (exec form; the image's entrypoint stays). Static text: no placeholders and never a secret. CloudPloy offers a template with a command only to teams with the `brain_template_command` flag |
+   | `init` | no | a `sh` script run before `command` at every start of the container, so it must be idempotent: install on the first boot, do nothing after (Listmonk: `--install --idempotent`). A failure stops the start. Needs `command` |
    | `setup` | no | `command` (sh, the admin secret on stdin), optional pinned `image` and `user`, optional `ready` file on the volume that the command creates last. The secret never goes in a command's arguments, where `ps` shows it: hand it on stdin (`--password-from-stdin`, `--prompt`, `process.stdin`), as a `printf` argument piped on (curl `-K -` reads a config from stdin), or as an env assignment in front of one command. Brain's tests refuse anything else |
    | `admin` | no | `user` and `path` of the admin account; needs a `setup` |
 

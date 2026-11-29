@@ -1,0 +1,35 @@
+{
+  "id": "listmonk",
+  "name": "Listmonk",
+  "description": "The official Listmonk newsletter and mailing list image with a Postgres database, its media uploads on a lasting volume and an HTTPS address. Signs in with the admin user and the password shown to the team's owners and admins in the console. Its CloudPloy backups hold the database and the uploads on the volume. Add an SMTP server in its settings to send mail.",
+  "image": "{{registry}}/listmonk:v6.2.0@sha256:f535d59e14991337a9f2d570273685378ae86b0d7698c3e00da444e3bc205286",
+  "port": 9000,
+  "volume": "/listmonk/uploads",
+  "database": "postgres",
+  "memory_mb": 128,
+  "env": {
+    "LISTMONK_app__address": "0.0.0.0:9000",
+    "LISTMONK_db__host": "{{database.host}}",
+    "LISTMONK_db__port": "{{database.port}}",
+    "LISTMONK_db__user": "{{database.user}}",
+    "LISTMONK_db__password": "{{database.password}}",
+    "LISTMONK_db__database": "{{database.name}}",
+    "LISTMONK_db__ssl_mode": "disable"
+  },
+  "init": "./listmonk --install --idempotent --yes --config ''; ./listmonk --upgrade --yes --config ''",
+  "command": [
+    "./listmonk",
+    "--config",
+    ""
+  ],
+  "setup": {
+    "image": "{{registry}}/curl:8.23.0@sha256:3fb7e13e5d179a845c97d78204f3f1064d1907037f26a3ebf91710571151fd93",
+    "user": "root",
+    "command": "p=$(cat); b=http://127.0.0.1:9000; i=0; until curl -fs -o /dev/null $b/health; do i=$((i+1)); [ $i -lt 150 ] || exit 3; sleep 2; done; l() { printf 'data-urlencode = \"password=%s\"\\n' \"$p\" | curl -s -o /dev/null -w '%{http_code}' -K - --data-urlencode username=admin $b/admin/login; }; if [ \"$(l)\" != 302 ]; then printf 'data-urlencode = \"password=%s\"\\ndata-urlencode = \"password2=%s\"\\n' \"$p\" \"$p\" | curl -s -o /dev/null -K - --data-urlencode username=admin --data-urlencode \"email=$CP_ADMIN_EMAIL\" $b/admin/login; [ \"$(l)\" = 302 ] || exit 4; fi; touch /listmonk/uploads/.cloudploy-ready",
+    "ready": "/listmonk/uploads/.cloudploy-ready"
+  },
+  "admin": {
+    "user": "admin",
+    "path": "/admin/login"
+  }
+}
