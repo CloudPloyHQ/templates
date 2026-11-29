@@ -1,0 +1,22 @@
+{
+  "id": "memos",
+  "name": "Memos",
+  "description": "The official Memos note-taking image with its SQLite data on a lasting volume and an HTTPS address. Signs in with the admin user and the password shown to the team's owners and admins in the console. Sign-up is off; the admin adds users. It has no separate database, so CloudPloy database backups do not cover it.",
+  "image": "{{registry}}/memos:26.11.3@sha256:544d36b5f2a0747addb16e320bd601fddf626e29d71ddcbd371c3443c2636274",
+  "port": 5230,
+  "volume": "/var/opt/memos",
+  "memory_mb": 128,
+  "env": {
+    "MEMOS_INSTANCE_URL": "{{app.url}}"
+  },
+  "setup": {
+    "image": "{{registry}}/curl:8.23.0@sha256:3fb7e13e5d179a845c97d78204f3f1064d1907037f26a3ebf91710571151fd93",
+    "user": "root",
+    "command": "p=$(cat); b=http://127.0.0.1:5230; i=0; until curl -fs -o /dev/null $b/healthz; do i=$((i+1)); [ $i -lt 150 ] || exit 3; sleep 2; done; j() { printf '{\"passwordCredentials\":{\"username\":\"admin\",\"password\":\"%s\"}}' \"$p\" | curl -fsS -H 'Content-Type: application/json' --data-binary @- $b/api/auth/signin 2>/dev/null | sed -n 's/.*\"accessToken\":\"\\([^\"]*\\)\".*/\\1/p'; }; t=$(j); if [ -z \"$t\" ]; then printf '{\"username\":\"admin\",\"password\":\"%s\"}' \"$p\" | curl -fsS -o /dev/null -H 'Content-Type: application/json' --data-binary @- $b/api/users || exit 4; t=$(j); fi; [ -n \"$t\" ] || exit 5; printf 'header = \"Authorization: Bearer %s\"\\n' \"$t\" | curl -fsS -o /dev/null -K - -H 'Content-Type: application/json' --data '{\"instanceSetting\":{\"name\":\"instance/settings/GENERAL\",\"generalSetting\":{\"disallowUserRegistration\":true}}}' $b/memos.api.InstanceService/UpdateInstanceSetting || exit 6; touch /var/opt/memos/.cloudploy-ready",
+    "ready": "/var/opt/memos/.cloudploy-ready"
+  },
+  "admin": {
+    "user": "admin",
+    "path": "/auth"
+  }
+}

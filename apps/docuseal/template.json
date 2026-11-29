@@ -1,0 +1,23 @@
+{
+  "id": "docuseal",
+  "name": "DocuSeal",
+  "description": "The official DocuSeal document signing image with a Postgres database, its uploaded files on a lasting volume and an HTTPS address. Signs in with the creator's email address and the password shown to the team's owners and admins in the console. CloudPloy database backups do not cover the uploaded files on the volume.",
+  "image": "{{registry}}/docuseal:3.4.0@sha256:b664cc84014f607f090140973f2e082cc551954d42f6f17e07fdd54dee6fdc08",
+  "port": 3000,
+  "volume": "/data",
+  "database": "postgres",
+  "memory_mb": 512,
+  "env": {
+    "DATABASE_URL": "{{database.url}}",
+    "SECRET_KEY_BASE": "{{secret}}",
+    "FORCE_SSL": "true"
+  },
+  "setup": {
+    "command": "p=$(cat); i=0; until wget -q -O /dev/null http://127.0.0.1:3000/up; do i=$((i+1)); [ $i -lt 150 ] || exit 3; sleep 2; done; cd /app || exit 4; printf '%s' \"$p\" | bundle exec rails runner 'p = STDIN.read.strip; e = ENV.fetch(\"CP_ADMIN_EMAIL\").downcase; if User.exists? then exit(User.find_by(email: e)&.valid_password?(p) ? 0 : 5) end; ActiveRecord::Base.transaction do; a = Account.create!(name: \"DocuSeal\", timezone: \"UTC\", locale: \"en-US\"); a.users.create!(first_name: \"Admin\", last_name: \"Owner\", email: e, password: p, role: User::ADMIN_ROLE); a.encrypted_configs.create!([{ key: EncryptedConfig::APP_URL_KEY, value: ENV.fetch(\"APP_URL\") }, { key: EncryptedConfig::ESIGN_CERTS_KEY, value: GenerateCertificate.call.transform_values(&:to_pem) }]); a.account_configs.create!(key: :fulltext_search, value: true) if SearchEntry.table_exists?; end' >/dev/null 2>&1 || exit 5; touch /data/.cloudploy-ready",
+    "ready": "/data/.cloudploy-ready"
+  },
+  "admin": {
+    "user": "owner",
+    "path": "/sign_in"
+  }
+}
