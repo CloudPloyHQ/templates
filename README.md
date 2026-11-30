@@ -3,6 +3,11 @@
 The build recipes, one-click app templates and base images CloudPloy uses to run apps on your
 servers, in the open.
 
+- **Stacks**: `stacks.json` lists every language and framework CloudPloy deploys from a plain
+  repository (PHP, Laravel, Symfony, Rails, Ruby, Go, Rust, Node.js, Next.js, Nuxt, Astro,
+  Deno, Bun, Python, Django, FastAPI, Flask, Java, Spring Boot, ASP.NET Core, Elixir, Phoenix,
+  static sites): how each is detected, its port, the database it needs, the variables a new
+  app gets and the release step (migrations).
 - **Recipes**: one folder per framework or runtime. Each holds the `Dockerfile` CloudPloy
   generates for that stack and a `template.json` describing it (frameworks, how they are
   detected, default port, start command, placeholders).
@@ -23,6 +28,7 @@ This repo holds no secrets. The mirror workflow logs in to GHCR with the workflo
 ## Layout
 
 ```
+stacks.json                  language and framework stacks: detection, port, database, env, release
 images.txt                   pinned image list: <name>:<tag> <source>@sha256:<digest>
 scripts/mirror.sh            copies images.txt to the registry and checks each digest
 .github/workflows/mirror.yml runs mirror.sh daily, on a push to images.txt and by hand
@@ -32,8 +38,9 @@ apps/<id>/template.json      one-click app: image, port, volume, database, env, 
 apps/<id>/README.md          what the app gets and how its owner signs in (optional)
 ```
 
-Node.js, Python, Ruby and other stacks build with Nixpacks today, so they have no recipe here
-yet. A stack gets a folder when CloudPloy starts generating its Dockerfile. Nixpacks still
+Stacks other than PHP build with Railpack (Nixpacks when Railpack finds nothing), so they have
+no recipe folder. A stack gets a folder only when Railpack's result is not ready for
+production. Railpack's frontend, builder and runtime images are in `images.txt`. Nixpacks still
 builds from this registry: its build image is `nixpacks:ubuntu-1745885067` in `images.txt`,
 and the Go, Rust and Scala run images (`ubuntu:noble`, `eclipse-temurin:*-jre-jammy`) are there too.
 
@@ -45,12 +52,35 @@ the recipe folders and `apps/` at one commit (`src/recipes/` in brain, with the 
 from this repo at that commit. A change here reaches customers only when brain is moved to
 the new commit and released.
 
-A framework with `"database": "postgres"` (Laravel) needs a database to run its first deploy
-(`php artisan migrate`). When CloudPloy detects it, the new-app form offers to create that
+A stack with `"database": "postgres"` (Laravel, Rails, Django, Phoenix, Symfony with Doctrine)
+needs a database to run its first deploy. When CloudPloy detects it, the new-app form offers to create that
 database on the same server and link it, and the first deploy waits for it.
 
 Placeholders such as `{PHP_IMAGE}` are filled by brain with images from
 `ghcr.io/cloudployhq`, pinned by digest.
+
+## Language stacks (`stacks.json`)
+
+The order of `stacks` is the detection order: the first stack whose rule holds wins, and
+`custom` is last. A repository's own Dockerfile is used before any of this. Each stack has:
+
+| Field | Meaning |
+|---|---|
+| `id`, `name`, `language` | The app `type` and how the console names it |
+| `runtime`, `confidence` | Copied into the detection result |
+| `detect` | Rules, any one may match. Within a rule every key must hold: `files` (all present), `any_files` (one present), `package` (a package.json dependency), `composer` (a composer.json require), `gem` (a Gemfile gem), `python` (a package in requirements.txt, pyproject.toml or Pipfile), `text` (a file contains one of the strings) |
+| `builder` | `php`: the recipe in `php/`. `auto`: Railpack, Nixpacks as fallback |
+| `port`, `health_path` | The port the app gets in `PORT`, and the path to check |
+| `database`, `database_when` | The engine CloudPloy offers to create and link, when the rule holds (always, without a rule) |
+| `database_url_query` | Added to the linked database's URL, `{version}` being the engine version (Doctrine's `serverVersion`) |
+| `env_from` | PHP recipe only: the repository file the app's `.env` starts from (Symfony's committed `.env`; default `.env.example`) |
+| `env` | Variables a new app starts with: a string, or `{"generate": n}` for n random bytes as hex, made once per app and stored encrypted |
+| `release`, `release_when` | A shell command run in a one-off container from the new image, with the app's environment, before the new version goes live (migrations) |
+| `from_git`, `note` | `false` when the stack deploys another way (WordPress); a line for the docs |
+
+To add a framework, add its entry above the more general one it would otherwise match
+(Django above Python), then vendor the commit in brain. CloudPloy's public API lists the
+vendored stacks at `GET https://brain.cloudploy.com/v1/stacks`.
 
 ## Add or change a build recipe
 
