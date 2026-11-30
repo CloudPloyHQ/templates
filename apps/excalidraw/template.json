@@ -1,0 +1,9 @@
+{
+  "id": "excalidraw",
+  "name": "Excalidraw",
+  "description": "The official Excalidraw whiteboard image (hand-drawn style diagrams) with an HTTPS address. It has no accounts and stores nothing on the server: drawings stay in each visitor's browser until exported, and anyone with the address can open it. Share links and live collaboration use Excalidraw's own public servers, as the official image is built.",
+  "image": "{{registry}}/excalidraw:2026-05-06@sha256:f7ee194addd607bf831d2af0f0a34463dd4225e426cf35199ef0b12a803398e9",
+  "port": 80,
+  "memory_mb": 64,
+  "env": {}
+}

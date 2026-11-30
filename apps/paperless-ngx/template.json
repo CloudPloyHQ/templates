@@ -1,0 +1,30 @@
+{
+  "id": "paperless-ngx",
+  "name": "Paperless-ngx",
+  "description": "The official Paperless-ngx document manager image (scans, OCR and search) with a Valkey task queue, its documents and SQLite data on a lasting volume and an HTTPS address. Signs in with the admin user and the password shown to the team's owners and admins in the console. There is no self sign-up; the admin adds users. Its CloudPloy backups hold the queue database and the documents on the volume.",
+  "image": "{{registry}}/paperless-ngx:3.5.1@sha256:8508853b8a0f8394074260957d0be186c8c64f346973b24a7583de4580f306b9",
+  "port": 8000,
+  "volume": "/usr/src/paperless/data",
+  "database": "redis",
+  "memory_mb": 1024,
+  "env": {
+    "PAPERLESS_URL": "{{app.url}}",
+    "PAPERLESS_SECRET_KEY": "{{secret}}",
+    "PAPERLESS_REDIS": "{{database.url}}",
+    "PAPERLESS_DATA_DIR": "/usr/src/paperless/data",
+    "PAPERLESS_MEDIA_ROOT": "/usr/src/paperless/data/media",
+    "PAPERLESS_CONSUMPTION_DIR": "/usr/src/paperless/data/consume",
+    "PAPERLESS_TASK_WORKERS": "1",
+    "PAPERLESS_THREADS_PER_WORKER": "1",
+    "PAPERLESS_WEBSERVER_WORKERS": "1"
+  },
+  "setup": {
+    "user": "paperless",
+    "command": "p=$(cat); i=0; until curl -s -o /dev/null http://127.0.0.1:8000/; do i=$((i+1)); [ $i -lt 300 ] || exit 3; sleep 2; done; CP_P=\"$p\" python3 manage.py shell -c \"import os; from django.contrib.auth.models import User; u = User.objects.filter(username='admin').first() or User(username='admin'); u.email = os.environ['CP_ADMIN_EMAIL']; u.is_staff = u.is_superuser = u.is_active = True; u.set_password(os.environ['CP_P']); u.save()\" >/dev/null || exit 4; touch /usr/src/paperless/data/.cloudploy-ready",
+    "ready": "/usr/src/paperless/data/.cloudploy-ready"
+  },
+  "admin": {
+    "user": "admin",
+    "path": "/accounts/login/"
+  }
+}

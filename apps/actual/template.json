@@ -1,0 +1,20 @@
+{
+  "id": "actual",
+  "name": "Actual Budget",
+  "description": "The official Actual Budget server image (personal finance tracking) with its files on a lasting volume and an HTTPS address. Signs in with the password shown to the team's owners and admins in the console; Actual has one server password and no user accounts. It has no separate database, so CloudPloy database backups do not cover it.",
+  "image": "{{registry}}/actual-server:26.11.0@sha256:06cf186569cf58d93e12659ff1a517b65b5b0ebee7050a3991d4bd8a1d398da6",
+  "port": 5006,
+  "volume": "/data",
+  "memory_mb": 384,
+  "env": {},
+  "setup": {
+    "image": "{{registry}}/curl:8.23.0@sha256:3fb7e13e5d179a845c97d78204f3f1064d1907037f26a3ebf91710571151fd93",
+    "user": "root",
+    "command": "p=$(cat); b=http://127.0.0.1:5006; i=0; until curl -fs -o /dev/null $b/health; do i=$((i+1)); [ $i -lt 150 ] || exit 3; sleep 2; done; l() { printf '{\"loginMethod\":\"password\",\"password\":\"%s\"}' \"$p\" | curl -s -H 'Content-Type: application/json' --data-binary @- $b/account/login | grep -q '\"token\"'; }; if ! l; then printf '{\"password\":\"%s\"}' \"$p\" | curl -fsS -o /dev/null -H 'Content-Type: application/json' --data-binary @- $b/account/bootstrap || exit 4; l || exit 5; fi; touch /data/.cloudploy-ready",
+    "ready": "/data/.cloudploy-ready"
+  },
+  "admin": {
+    "user": "password only",
+    "path": "/"
+  }
+}
