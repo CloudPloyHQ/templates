@@ -1,0 +1,21 @@
+{
+  "id": "linkding",
+  "name": "Linkding",
+  "description": "The official Linkding bookmark manager image with its SQLite data on a lasting volume and an HTTPS address. Signs in with the admin user and the password shown to the team's owners and admins in the console. There is no self sign-up; the admin adds users. It has no separate database, so CloudPloy database backups do not cover it.",
+  "image": "{{registry}}/linkding:1.47.0@sha256:e35cb50e0581178f245125ffaa909c565416c94c9f22ace305a7d234a4345522",
+  "port": 9090,
+  "volume": "/etc/linkding/data",
+  "memory_mb": 256,
+  "env": {
+    "LD_CSRF_TRUSTED_ORIGINS": "{{app.url}}"
+  },
+  "setup": {
+    "user": "www-data",
+    "command": "p=$(cat); i=0; until curl -fs -o /dev/null http://127.0.0.1:9090/health; do i=$((i+1)); [ $i -lt 150 ] || exit 3; sleep 2; done; CP_P=\"$p\" python manage.py shell -c \"import os; from django.contrib.auth.models import User; u = User.objects.filter(username='admin').first() or User(username='admin'); u.email = os.environ['CP_ADMIN_EMAIL']; u.is_staff = u.is_superuser = u.is_active = True; u.set_password(os.environ['CP_P']); u.save()\" >/dev/null || exit 4; touch /etc/linkding/data/.cloudploy-ready",
+    "ready": "/etc/linkding/data/.cloudploy-ready"
+  },
+  "admin": {
+    "user": "admin",
+    "path": "/login"
+  }
+}
