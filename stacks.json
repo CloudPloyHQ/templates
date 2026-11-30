@@ -1,0 +1,558 @@
+{
+  "about": "Language and framework stacks CloudPloy deploys from a plain repository. Rules are tried in order, first match wins; within a rule every key must hold. runtime and confidence go into the detection result. Rule keys: files (all present), any_files (one present), package (a package.json dependency), composer (a composer.json require), gem (a Gemfile gem), python (a requirements.txt, pyproject.toml or Pipfile package), text (a file contains one of the strings). builder: php is CloudPloy's PHP recipe (php/), auto is Railpack with Nixpacks as fallback. env values are plain strings, or {\"generate\": n} for n random bytes as hex, made once when the app is created. database_url_query is added to the linked database's URL ({version} is the engine version). env_from names the repository file whose lines the app's .env starts from (PHP recipe only; default .env.example). release runs in a one-off container from the new image before the switch, with the app's environment; release_when and database_when use the rule keys.",
+  "stacks": [
+    {
+      "id": "laravel",
+      "name": "Laravel",
+      "language": "PHP",
+      "runtime": "php",
+      "confidence": "high",
+      "detect": [
+        {
+          "files": [
+            "artisan"
+          ],
+          "composer": [
+            "laravel/framework"
+          ]
+        }
+      ],
+      "builder": "php",
+      "port": 80,
+      "health_path": "/up",
+      "database": "postgres",
+      "release": "php artisan migrate --force"
+    },
+    {
+      "id": "wordpress",
+      "name": "WordPress",
+      "language": "PHP",
+      "runtime": "php",
+      "confidence": "high",
+      "detect": [
+        {
+          "files": [
+            "wp-config.php"
+          ]
+        },
+        {
+          "files": [
+            "wp-content/index.php"
+          ],
+          "any_files": [
+            "wp-load.php",
+            "wp-settings.php",
+            "index.php"
+          ]
+        }
+      ],
+      "builder": "php",
+      "port": 80,
+      "from_git": false,
+      "note": "Deploy WordPress from the WordPress app template, not from a repository."
+    },
+    {
+      "id": "symfony",
+      "name": "Symfony",
+      "language": "PHP",
+      "runtime": "php",
+      "confidence": "high",
+      "detect": [
+        {
+          "files": [
+            "bin/console"
+          ],
+          "composer": [
+            "symfony/framework-bundle",
+            "symfony/symfony"
+          ]
+        }
+      ],
+      "builder": "php",
+      "port": 80,
+      "health_path": "/",
+      "database": "postgres",
+      "database_when": {
+        "composer": [
+          "doctrine/orm",
+          "doctrine/doctrine-bundle",
+          "doctrine/dbal"
+        ]
+      },
+      "database_url_query": "serverVersion={version}&charset=utf8",
+      "env": {
+        "APP_SECRET": {
+          "generate": 16
+        }
+      },
+      "env_from": ".env",
+      "release": "php bin/console doctrine:migrations:migrate --no-interaction --allow-no-migration",
+      "release_when": {
+        "composer": [
+          "doctrine/doctrine-migrations-bundle"
+        ]
+      }
+    },
+    {
+      "id": "rails",
+      "name": "Rails",
+      "language": "Ruby",
+      "runtime": "ruby",
+      "confidence": "high",
+      "detect": [
+        {
+          "files": [
+            "config/application.rb"
+          ],
+          "gem": [
+            "rails"
+          ]
+        }
+      ],
+      "builder": "auto",
+      "port": 3000,
+      "health_path": "/up",
+      "database": "postgres",
+      "database_when": {
+        "gem": [
+          "pg"
+        ]
+      },
+      "env": {
+        "RAILS_ENV": "production",
+        "RACK_ENV": "production",
+        "RAILS_LOG_TO_STDOUT": "1",
+        "SECRET_KEY_BASE": {
+          "generate": 64
+        }
+      },
+      "release": "bundle exec rails db:prepare",
+      "release_when": {
+        "files": [
+          "config/database.yml"
+        ]
+      }
+    },
+    {
+      "id": "nextjs",
+      "name": "Next.js",
+      "language": "JavaScript",
+      "runtime": "node",
+      "confidence": "high",
+      "detect": [
+        {
+          "package": [
+            "next"
+          ]
+        }
+      ],
+      "builder": "auto",
+      "port": 3000,
+      "health_path": "/"
+    },
+    {
+      "id": "nuxtjs",
+      "name": "Nuxt",
+      "language": "JavaScript",
+      "runtime": "node",
+      "confidence": "high",
+      "detect": [
+        {
+          "package": [
+            "nuxt"
+          ]
+        }
+      ],
+      "builder": "auto",
+      "port": 3000,
+      "health_path": "/"
+    },
+    {
+      "id": "astro",
+      "name": "Astro",
+      "language": "JavaScript",
+      "runtime": "node",
+      "confidence": "high",
+      "detect": [
+        {
+          "package": [
+            "astro"
+          ]
+        }
+      ],
+      "builder": "auto",
+      "port": 4321,
+      "health_path": "/"
+    },
+    {
+      "id": "deno",
+      "name": "Deno",
+      "language": "TypeScript",
+      "runtime": "deno",
+      "confidence": "medium",
+      "detect": [
+        {
+          "any_files": [
+            "deno.json",
+            "deno.jsonc"
+          ]
+        }
+      ],
+      "builder": "auto",
+      "port": 8000,
+      "health_path": "/"
+    },
+    {
+      "id": "bun",
+      "name": "Bun",
+      "language": "TypeScript",
+      "runtime": "bun",
+      "confidence": "medium",
+      "detect": [
+        {
+          "files": [
+            "package.json"
+          ],
+          "any_files": [
+            "bun.lock",
+            "bun.lockb"
+          ]
+        }
+      ],
+      "builder": "auto",
+      "port": 3000,
+      "health_path": "/"
+    },
+    {
+      "id": "nodejs",
+      "name": "Node.js",
+      "language": "JavaScript",
+      "runtime": "node",
+      "confidence": "medium",
+      "detect": [
+        {
+          "files": [
+            "package.json"
+          ]
+        }
+      ],
+      "builder": "auto",
+      "port": 3000,
+      "health_path": "/",
+      "note": "Express, Fastify, Koa, NestJS and other servers: npm start must listen on PORT."
+    },
+    {
+      "id": "php",
+      "name": "PHP",
+      "language": "PHP",
+      "runtime": "php",
+      "confidence": "medium",
+      "detect": [
+        {
+          "any_files": [
+            "composer.json",
+            "index.php",
+            "public/index.php"
+          ]
+        }
+      ],
+      "builder": "php",
+      "port": 80,
+      "health_path": "/",
+      "note": "The web root is public/ when the repository has public/index.php, else the repository root."
+    },
+    {
+      "id": "django",
+      "name": "Django",
+      "language": "Python",
+      "runtime": "python",
+      "confidence": "high",
+      "detect": [
+        {
+          "files": [
+            "manage.py"
+          ]
+        }
+      ],
+      "builder": "auto",
+      "port": 8000,
+      "health_path": "/",
+      "database": "postgres",
+      "env": {
+        "SECRET_KEY": {
+          "generate": 32
+        },
+        "DJANGO_SECRET_KEY": {
+          "generate": 32
+        }
+      },
+      "note": "Migrations run when the app starts. Your settings must read SECRET_KEY and DATABASE_URL and allow the app's host in ALLOWED_HOSTS."
+    },
+    {
+      "id": "fastapi",
+      "name": "FastAPI",
+      "language": "Python",
+      "runtime": "python",
+      "confidence": "high",
+      "detect": [
+        {
+          "python": [
+            "fastapi"
+          ]
+        }
+      ],
+      "builder": "auto",
+      "port": 8000,
+      "health_path": "/"
+    },
+    {
+      "id": "flask",
+      "name": "Flask",
+      "language": "Python",
+      "runtime": "python",
+      "confidence": "high",
+      "detect": [
+        {
+          "python": [
+            "flask"
+          ]
+        }
+      ],
+      "builder": "auto",
+      "port": 8000,
+      "health_path": "/"
+    },
+    {
+      "id": "python",
+      "name": "Python",
+      "language": "Python",
+      "runtime": "python",
+      "confidence": "medium",
+      "detect": [
+        {
+          "any_files": [
+            "requirements.txt",
+            "pyproject.toml",
+            "Pipfile"
+          ]
+        }
+      ],
+      "builder": "auto",
+      "port": 8000,
+      "health_path": "/"
+    },
+    {
+      "id": "go",
+      "name": "Go",
+      "language": "Go",
+      "runtime": "go",
+      "confidence": "medium",
+      "detect": [
+        {
+          "files": [
+            "go.mod"
+          ]
+        }
+      ],
+      "builder": "auto",
+      "port": 8080,
+      "health_path": "/"
+    },
+    {
+      "id": "rust",
+      "name": "Rust",
+      "language": "Rust",
+      "runtime": "rust",
+      "confidence": "medium",
+      "detect": [
+        {
+          "files": [
+            "Cargo.toml"
+          ]
+        }
+      ],
+      "builder": "auto",
+      "port": 8080,
+      "health_path": "/"
+    },
+    {
+      "id": "ruby",
+      "name": "Ruby",
+      "language": "Ruby",
+      "runtime": "ruby",
+      "confidence": "medium",
+      "detect": [
+        {
+          "files": [
+            "Gemfile"
+          ]
+        }
+      ],
+      "builder": "auto",
+      "port": 8080,
+      "health_path": "/",
+      "env": {
+        "RACK_ENV": "production",
+        "APP_ENV": "production"
+      },
+      "note": "Sinatra, Roda, Hanami and other Rack apps start from config.ru."
+    },
+    {
+      "id": "spring",
+      "name": "Spring Boot",
+      "language": "Java",
+      "runtime": "java",
+      "confidence": "high",
+      "detect": [
+        {
+          "text": {
+            "pom.xml": [
+              "spring-boot"
+            ],
+            "build.gradle": [
+              "spring-boot",
+              "org.springframework.boot"
+            ],
+            "build.gradle.kts": [
+              "spring-boot",
+              "org.springframework.boot"
+            ]
+          }
+        }
+      ],
+      "builder": "auto",
+      "port": 8080,
+      "health_path": "/"
+    },
+    {
+      "id": "java",
+      "name": "Java",
+      "language": "Java",
+      "runtime": "java",
+      "confidence": "medium",
+      "detect": [
+        {
+          "any_files": [
+            "pom.xml",
+            "build.gradle",
+            "build.gradle.kts",
+            "gradlew",
+            "mvnw"
+          ]
+        }
+      ],
+      "builder": "auto",
+      "port": 8080,
+      "health_path": "/"
+    },
+    {
+      "id": "dotnet",
+      "name": "ASP.NET Core",
+      "language": "C#",
+      "runtime": "dotnet",
+      "confidence": "medium",
+      "detect": [
+        {
+          "any_files": [
+            "Program.cs",
+            "global.json"
+          ]
+        }
+      ],
+      "builder": "auto",
+      "port": 8080,
+      "health_path": "/",
+      "note": "Detected by Program.cs or global.json at the repository root."
+    },
+    {
+      "id": "phoenix",
+      "name": "Phoenix",
+      "language": "Elixir",
+      "runtime": "elixir",
+      "confidence": "high",
+      "detect": [
+        {
+          "files": [
+            "mix.exs"
+          ],
+          "text": {
+            "mix.exs": [
+              ":phoenix,"
+            ]
+          }
+        }
+      ],
+      "builder": "auto",
+      "port": 4000,
+      "health_path": "/",
+      "database": "postgres",
+      "database_when": {
+        "text": {
+          "mix.exs": [
+            ":postgrex,"
+          ]
+        }
+      },
+      "env": {
+        "PHX_SERVER": "true",
+        "SECRET_KEY_BASE": {
+          "generate": 64
+        }
+      },
+      "release": "r=$(ls -d /app/_build/prod/rel/*/ | head -n1); n=$(basename \"$r\"); \"$r/bin/$n\" eval \"Application.load(:$n); for repo <- Application.fetch_env!(:$n, :ecto_repos), do: {:ok, _, _} = Ecto.Migrator.with_repo(repo, &Ecto.Migrator.run(&1, :up, all: true))\"",
+      "release_when": {
+        "text": {
+          "mix.exs": [
+            ":ecto_sql,"
+          ]
+        }
+      }
+    },
+    {
+      "id": "elixir",
+      "name": "Elixir",
+      "language": "Elixir",
+      "runtime": "elixir",
+      "confidence": "medium",
+      "detect": [
+        {
+          "files": [
+            "mix.exs"
+          ]
+        }
+      ],
+      "builder": "auto",
+      "port": 4000,
+      "health_path": "/"
+    },
+    {
+      "id": "static",
+      "name": "Static site",
+      "language": "HTML",
+      "runtime": "static",
+      "confidence": "medium",
+      "detect": [
+        {
+          "any_files": [
+            "index.html"
+          ]
+        }
+      ],
+      "builder": "auto",
+      "port": 8080,
+      "health_path": "/"
+    },
+    {
+      "id": "custom",
+      "name": "Custom",
+      "language": "Any",
+      "runtime": "custom",
+      "confidence": "low",
+      "detect": [],
+      "builder": "auto",
+      "port": 8080,
+      "health_path": "/",
+      "note": "Anything else: the repository's Dockerfile, or what Railpack finds."
+    }
+  ]
+}

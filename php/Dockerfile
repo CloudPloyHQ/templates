@@ -8,9 +8,9 @@ RUN apk add --no-cache --upgrade python3 python3-pyc python3-pycache-pyc0 {NODE_
 
 # Set the document root ({DOC_ROOT_NOTE})
 ENV WEB_DOCUMENT_ROOT={DOC_ROOT}
-
+{ROOT_DENY}
 WORKDIR /app
-
+{COMPOSER_ENV}
 # --- Dependency layers (cached unless composer.json / package.json changes) ---
 
 # PHP dependencies: copy manifests first, install, then copy source

@@ -14,7 +14,8 @@
     },
     "php": {
       "detect": "composer.json or index.php, when no other framework matched",
-      "doc_root": "/app/public"
+      "doc_root": "/app/public",
+      "doc_root_without_public": "/app"
     }
   },
   "port": 80,
@@ -25,6 +26,8 @@
     "NODE_APK_PACKAGES": "exact Alpine nodejs and npm versions",
     "DOC_ROOT": "the framework's doc_root",
     "DOC_ROOT_NOTE": "a comment naming the public directory",
-    "EXTRA_WRITABLE_DIRS": "a RUN line making extra_writable_dirs writable, or nothing"
+    "EXTRA_WRITABLE_DIRS": "a RUN line making extra_writable_dirs writable, or nothing",
+    "COMPOSER_ENV": "for Symfony and plain PHP: ENV COMPOSER_ALLOW_SUPERUSER=1, so Composer plugins (Symfony Flex and Runtime) run in the root build; nothing for Laravel",
+    "ROOT_DENY": "with the web root at the repository root: a RUN line that stops nginx serving dotfiles (the .env), Composer files and vendor/, or nothing"
   }
 }
