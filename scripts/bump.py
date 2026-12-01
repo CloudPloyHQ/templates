@@ -157,11 +157,9 @@ def apply(u):
 def body(u, files):
     n = u["name"]
     sync = (
-        f"After merge: wait for the Mirror images run on main to succeed, then in brain run "
-        f"`scripts/sync-templates.sh <merge sha>`"
+        "After merge: wait for the Mirror images run on main to succeed. Brain's Bump image pins "
+        "workflow (Wednesdays, or by hand) then vendors it and moves the Rust pins"
     )
-    pin = f"{n}:{u['old_tag']}@{u['old_digest']}"
-    new = f"{n}:{u['new_tag']}@{u['new_digest']}"
     lines = [
         f"{u['kind']}: {n} {u['old_tag']} -> {u['new_tag']} ({u['repo']})",
         "",
@@ -170,12 +168,7 @@ def body(u, files):
         f"- platforms {', '.join(u['platforms']) or 'single manifest'} (every linux/amd64 and linux/arm64 the old one has)",
         f"- files: {', '.join(files)}",
         "",
-        sync + ". If `git grep -n " + u["old_digest"][:19] + "` finds a pin outside `src/recipes` "
-        "(a Rust constant), replace it with the same sed in that PR:",
-        "",
-        "```",
-        f"git grep -lF '{pin}' src tests | xargs sed -i.bak 's|{pin}|{new}|g'",
-        "```",
+        sync + ".",
         "",
         "The workflow never merges this PR. Run the new image before merging (a template deploy "
         "on a test team, or `docker run`).",
