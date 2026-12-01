@@ -32,6 +32,9 @@ stacks.json                  language and framework stacks: detection, port, dat
 images.txt                   pinned image list: <name>:<tag> <source>@sha256:<digest>
 scripts/mirror.sh            copies images.txt to the registry and checks each digest
 .github/workflows/mirror.yml runs mirror.sh daily, on a push to images.txt and by hand
+scripts/bump.py              finds newer upstream releases and opens one PR per image
+.github/workflows/bump.yml   runs bump.py every Monday and by hand
+.github/workflows/check.yml  images.txt and the template files agree, every source digest exists
 php/Dockerfile               Laravel, Symfony and plain PHP apps
 php/template.json            frameworks, detect rules, port, start command, placeholders
 apps/<id>/template.json      one-click app: image, port, volume, database, env, setup
@@ -90,8 +93,32 @@ vendored stacks at `GET https://brain.cloudploy.com/v1/stacks`.
 3. Merge to `main`. The mirror workflow copies new images; check its run is green.
 4. In brain, run `scripts/sync-templates.sh <commit>` and open a PR.
 
-To bump an image, change its digest here and in brain together. Moving a tag keeps the old
-digest in the package, so servers pinned to it can still pull it.
+## Upstream bumps
+
+The Bump images workflow runs every Monday (and by hand). For each image in `images.txt` it
+asks the source registry for newer tags and opens one PR per image. It never merges anything.
+
+| Image tag | What it proposes |
+|---|---|
+| 3 or more numbers (`2.49.6`, `v3.7.19`, `2026.11.0`) | the newest tag with the same first number as a PR `bump`; the newest with a higher first number as a draft PR `major`, for review |
+| fewer numbers or none (`postgres:17`, `mysql:8.4`, `ubuntu:noble`) | the new digest behind the same tag (upstream patches). A newer series is never proposed |
+| `nixpacks`, `eclipse-temurin`, `railpack-*`, `excalidraw`, `searxng` | nothing (`SKIP` in `scripts/bump.py` says why) |
+
+Only tags shaped like the current one count (same text before and after the number), so betas,
+`-rc` and other variants are ignored. A bump is skipped when the new image lost a linux/amd64
+or linux/arm64 build the old one had. Close a PR you do not want; its branch stays, so that
+version is not proposed again. PRs opened with the workflow's token start no workflow, so the
+workflow dispatches `check.yml` on each branch. Its result shows in the PR's checks.
+
+To take a bump:
+
+1. Run the new image (a template deploy on a test team, or `docker run`), then merge the PR.
+2. The mirror run on `main` copies the image to `ghcr.io/cloudployhq`. Wait for it to succeed.
+3. In brain, run `scripts/sync-templates.sh <merge commit>`. If the image also has a Rust
+   constant (Traefik, Postgres, MySQL, Valkey, the PHP base, Composer, the Nixpacks and
+   Railpack images), the PR body has the `sed` that replaces it. Then open the brain PR.
+
+Moving a tag keeps the old digest in the package, so servers pinned to it can still pull it.
 
 ## Add an app template
 
