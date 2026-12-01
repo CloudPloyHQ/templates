@@ -12,7 +12,7 @@ composer:2.11.2 public.ecr.aws/docker/library/composer:2.11.2@sha256:5bcb28b8d0e
 
 # Databases
 postgres:17 public.ecr.aws/docker/library/postgres:17@sha256:156d40cfa063d6babb15d329a8e15b26a8d0690ebb6084c956084f3b025c3b30
-postgres:16 public.ecr.aws/docker/library/postgres:16@sha256:820b1558a744efeda508506fd85bff573cec8b6941ff4790ef4884a526dd6e86
+postgres:16 public.ecr.aws/docker/library/postgres:16@sha256:ce81150802644ddfac1db4da9e63be6f2a3818aa6ee98a7a28838aeea65dc37a
 mysql:8.4 public.ecr.aws/docker/library/mysql:8.4@sha256:8c233bad33d520a7aae1c1e619c3a9775f4a1ba2d463d692fada04ec7f40be00
 valkey:8 public.ecr.aws/valkey/valkey:8@sha256:5032c4dd7abe08d6fd9382054608183e2bf1f7e3895ef619b8784698454325f7
 
