@@ -115,9 +115,12 @@ To take a bump:
 
 1. Run the new image (a template deploy on a test team, or `docker run`), then merge the PR.
 2. The mirror run on `main` copies the image to `ghcr.io/cloudployhq`. Wait for it to succeed.
-3. In brain, run `scripts/sync-templates.sh <merge commit>`. If the image also has a Rust
-   constant (Traefik, Postgres, MySQL, Valkey, the PHP base, Composer, the Nixpacks and
-   Railpack images), the PR body has the `sed` that replaces it. Then open the brain PR.
+3. In brain, the Bump image pins workflow (Wednesdays, or `gh workflow run bump-pins.yml -R CloudPloyHQ/brain`)
+   vendors templates main with `scripts/sync-templates.sh`, moves the Rust pins (Traefik, Postgres,
+   MySQL, Valkey, the PHP base, Composer, the Ubuntu run image) with `scripts/sync-pins.py` and
+   opens a brain PR. It is a draft for a major version or a database engine that moved by more than
+   a patch. It waits when the mirror run has not finished. Nixpacks, Railpack and Temurin pins move
+   with their version constants by hand. Run the new image, wait for CI, merge.
 
 Moving a tag keeps the old digest in the package, so servers pinned to it can still pull it.
 
