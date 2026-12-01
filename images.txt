@@ -20,7 +20,7 @@ valkey:8 public.ecr.aws/valkey/valkey:8@sha256:5032c4dd7abe08d6fd9382054608183e2
 wordpress:7.1.5-php8.4-apache public.ecr.aws/docker/library/wordpress:7.1.5-php8.4-apache@sha256:98a3fba3639b89fe1ade0cf6d37e61bc8934de872cf26d9dc5286962b554e3d1
 wordpress:cli-2.12.0-php8.4 public.ecr.aws/docker/library/wordpress:cli-2.12.0-php8.4@sha256:df224f633697444bbd1d2ca54b357b4f86834f82a74881b3e1acfbcc761025bb
 ghost:6.79.0 public.ecr.aws/docker/library/ghost:6.79.0@sha256:abfa44b1827e514bce3ef1f5e1471bb7c7fd885d9e6316cd648a8b8b883808f0
-n8n:2.49.6 docker.io/n8nio/n8n:2.49.6@sha256:a1a9955a4a9e5dd9fa65a62f59e0751351b45b9e5cd2c17e6e330a8d0026cad8
+n8n:2.50.5 docker.io/n8nio/n8n:2.50.5@sha256:66e0e08bdfd334e28b05e6ea817a5ade4721f9e5c1b078fecb30643ac8416c42
 uptime-kuma:2.5.12-slim docker.io/louislam/uptime-kuma:2.5.12-slim@sha256:f2a9bc853deb2a6f37df229649f96d62efc3cb24e38b08eee79234f76613d063
 umami:3.5.0 ghcr.io/umami-software/umami:3.5.0@sha256:b64f40400d77bcadd39cf5c62a1e368c99524ca442024f96e1133355a19a5dbc
 metabase:v0.65.7.3 docker.io/metabase/metabase:v0.65.7.3@sha256:560f9eaa0438fa5b85060905b38afacf7460f890ee5d8821c286696c5cef7f27
