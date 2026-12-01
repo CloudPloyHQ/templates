@@ -2,7 +2,7 @@
   "id": "uptime-kuma",
   "name": "Uptime Kuma",
   "description": "The official Uptime Kuma image with its SQLite data on a lasting volume and an HTTPS address. Signs in with the admin user and the password shown to the team's owners and admins in the console. It has no separate database, so CloudPloy database backups do not cover it.",
-  "image": "{{registry}}/uptime-kuma:2.5.12-slim@sha256:f2a9bc853deb2a6f37df229649f96d62efc3cb24e38b08eee79234f76613d063",
+  "image": "{{registry}}/uptime-kuma:2.5.13-slim@sha256:4028be66c425621731407e992343d486f7b74e4e28956de032ce85552285beaa",
   "port": 3001,
   "volume": "/app/data",
   "memory_mb": 256,
