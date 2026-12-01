@@ -1,7 +1,7 @@
 # Every image CloudPloy runs on customer servers, mirrored to ghcr.io/cloudployhq/<name>:<tag>.
 # One line each: <name>:<tag> <source>@sha256:<multi-arch index digest>
 # The copy keeps the digest, so brain pins ghcr.io/cloudployhq/<name>:<tag>@<same digest>.
-# Bump a tag by changing the source digest here and in brain together.
+# Bumps: the Bump images workflow opens a PR per image every Monday; see README "Upstream bumps".
 
 # Traefik, the reverse proxy on every server
 traefik:v3.7.19 public.ecr.aws/docker/library/traefik:v3.7.19@sha256:aa942a00bce033c909bf1f7e861d93761be4b31a035f10d2410d33e38a8f41cf

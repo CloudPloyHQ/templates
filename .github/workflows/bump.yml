@@ -1,0 +1,27 @@
+name: Bump images
+# Weekly: finds newer upstream releases of the images in images.txt and opens one PR per image.
+# It never merges. Merging a PR changes images.txt on main, which starts the Mirror images run.
+on:
+  schedule:
+    - cron: "41 5 * * 1" # Mondays; the whole run is a few minutes of the free quota
+  workflow_dispatch:
+concurrency:
+  group: bump
+permissions:
+  contents: write # push the bump branches
+  pull-requests: write # open the PRs
+  actions: write # dispatch check.yml on each branch (PRs opened with GITHUB_TOKEN start no workflow)
+jobs:
+  bump:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - name: Install crane
+        run: |
+          curl -fsSL -o crane.tgz https://github.com/google/go-containerregistry/releases/download/v0.22.1/go-containerregistry_Linux_x86_64.tar.gz
+          echo "0ab7a1d6932a213aed964ce97666c3077fe691c8606413674a8b3e0b9ec4cda0  crane.tgz" | sha256sum -c -
+          sudo tar -xzf crane.tgz -C /usr/local/bin crane && rm crane.tgz
+      - run: scripts/bump.py run
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
