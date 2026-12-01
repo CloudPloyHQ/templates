@@ -107,7 +107,8 @@ asks the source registry for newer tags and opens one PR per image. It never mer
 Only tags shaped like the current one count (same text before and after the number), so betas,
 `-rc` and other variants are ignored. A bump is skipped when the new image lost a linux/amd64
 or linux/arm64 build the old one had. Close a PR you do not want; its branch stays, so that
-version is not proposed again. PRs opened with the workflow's token start no workflow, so the
+version is not proposed again. A PR that conflicts after a neighbouring line of `images.txt` was
+bumped is closed with its branch deleted (`gh pr close -d`); the next run proposes it again. PRs opened with the workflow's token start no workflow, so the
 workflow dispatches `check.yml` on each branch. Its result shows in the PR's checks.
 
 To take a bump:
