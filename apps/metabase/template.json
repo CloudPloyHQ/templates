@@ -2,7 +2,7 @@
   "id": "metabase",
   "name": "Metabase",
   "description": "The official Metabase image with a Postgres database for its own settings and an HTTPS address. Signs in with the creator's email address and the password shown to the team's owners and admins in the console. It needs about 1.3 GB of memory for itself, so it fits a server with 4 GB or more.",
-  "image": "{{registry}}/metabase:v0.65.7.3@sha256:560f9eaa0438fa5b85060905b38afacf7460f890ee5d8821c286696c5cef7f27",
+  "image": "{{registry}}/metabase:v0.65.7.4@sha256:ded17382dc43fc267958010035f61b0e446cf715edc943ec3df49dd30a20e611",
   "port": 3000,
   "volume": "/metabase-data",
   "database": "postgres",
