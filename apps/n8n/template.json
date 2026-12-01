@@ -2,7 +2,7 @@
   "id": "n8n",
   "name": "n8n",
   "description": "The official n8n image with a Postgres database, its files on a lasting volume and an HTTPS address. Signs in with the creator's email address and the password shown to the team's owners and admins in the console.",
-  "image": "{{registry}}/n8n:2.49.6@sha256:a1a9955a4a9e5dd9fa65a62f59e0751351b45b9e5cd2c17e6e330a8d0026cad8",
+  "image": "{{registry}}/n8n:3.5.0@sha256:cbc1b633ca02c086a4dd66d21edb6a5a0b2cec43f9399c85fc8179bcd5801790",
   "port": 5678,
   "volume": "/home/node/.n8n",
   "database": "postgres",
