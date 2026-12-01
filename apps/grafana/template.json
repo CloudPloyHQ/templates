@@ -2,7 +2,7 @@
   "id": "grafana",
   "name": "Grafana",
   "description": "The official Grafana image with its SQLite data on a lasting volume and an HTTPS address. Signs in with the admin user and the password shown to the team's owners and admins in the console. It has no separate database, so CloudPloy database backups do not cover it.",
-  "image": "{{registry}}/grafana:13.0.14@sha256:5b9445edbd1a35e7a09a4c5688e03f2138d3f8a1b1b70619707d35dc4388a1bb",
+  "image": "{{registry}}/grafana:13.3.2@sha256:81556409ba48b2b922e0adb69a2511337d8ba7578f11962eefa6149a2d815101",
   "port": 3000,
   "volume": "/var/lib/grafana",
   "memory_mb": 384,
