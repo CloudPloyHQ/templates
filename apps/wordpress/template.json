@@ -24,7 +24,7 @@
     "WORDPRESS_CONFIG_EXTRA": "define('WP_HOME', getenv('APP_URL')); define('WP_SITEURL', getenv('APP_URL')); if (PHP_SAPI !== 'cli' && preg_match('#/wp-admin/(install|setup-config)[.]php#', (string) filter_input(INPUT_SERVER, 'SCRIPT_FILENAME'))) { http_response_code(404); exit; }"
   },
   "setup": {
-    "image": "{{registry}}/wordpress:cli-2.12.0-php8.4@sha256:df224f633697444bbd1d2ca54b357b4f86834f82a74881b3e1acfbcc761025bb",
+    "image": "{{registry}}/wordpress:cli-3.0.1-php8.4@sha256:362b0110c817e7ac79dafadf7d4b12bd78bf8abd5e136f0c302407f400797c41",
     "user": "33:33",
     "command": "wp core is-installed 2>/dev/null && exit 0; wp core install --url=\"$APP_URL\" --title=\"$CP_APP_NAME\" --admin_user=admin --admin_email=\"$CP_ADMIN_EMAIL\" --skip-email --prompt=admin_password >/dev/null"
   },
