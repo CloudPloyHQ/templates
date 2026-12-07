@@ -14,7 +14,7 @@ composer:2.11.3 public.ecr.aws/docker/library/composer:2.11.3@sha256:5b2137f112f
 postgres:17 public.ecr.aws/docker/library/postgres:17@sha256:97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9
 postgres:16 public.ecr.aws/docker/library/postgres:16@sha256:820b1558a744efeda508506fd85bff573cec8b6941ff4790ef4884a526dd6e86
 mysql:8.4 public.ecr.aws/docker/library/mysql:8.4@sha256:8c233bad33d520a7aae1c1e619c3a9775f4a1ba2d463d692fada04ec7f40be00
-valkey:8 public.ecr.aws/valkey/valkey:8@sha256:5032c4dd7abe08d6fd9382054608183e2bf1f7e3895ef619b8784698454325f7
+valkey:8 public.ecr.aws/valkey/valkey:8@sha256:834e588e42f3fbed0a43899ce655e5426b5315752170c8f9d80056ec6b3f0c5f
 
 # One-click app templates
 wordpress:7.1.5-php8.4-apache public.ecr.aws/docker/library/wordpress:7.1.5-php8.4-apache@sha256:98a3fba3639b89fe1ade0cf6d37e61bc8934de872cf26d9dc5286962b554e3d1
