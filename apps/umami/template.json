@@ -2,7 +2,7 @@
   "id": "umami",
   "name": "Umami",
   "description": "The official Umami web analytics image with a Postgres database and an HTTPS address. Signs in with the admin user and the password shown to the team's owners and admins in the console.",
-  "image": "{{registry}}/umami:3.5.0@sha256:b64f40400d77bcadd39cf5c62a1e368c99524ca442024f96e1133355a19a5dbc",
+  "image": "{{registry}}/umami:3.5.1@sha256:3a7d6bc4a873db874c0674fd38cddb2507d416dc7beccacd19e2d196d02222a0",
   "port": 3000,
   "volume": "/app/data",
   "database": "postgres",
