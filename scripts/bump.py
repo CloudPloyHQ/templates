@@ -25,7 +25,8 @@ import sys
 # name -> why it is not bumped here
 SKIP = {
     "nixpacks": "fixed by the Nixpacks release brain ships",
-    "eclipse-temurin": "fixed tags that Nixpacks hard-codes",
+    "eclipse-temurin": "fixed tags that Nixpacks hard-codes (the *-jammy tags; ploypack's are refreshed)",
+    "deno": "ploypack names the exact tag; bump with ploypack's Deno default",
     "railpack-frontend": "bumped together with brain's RAILPACK_VERSION",
     "railpack-builder": "bumped together with brain's RAILPACK_VERSION",
     "railpack-runtime": "bumped together with brain's RAILPACK_VERSION",
@@ -94,7 +95,7 @@ def plan():
     updates = []
     for target, repo, tag, digest in entries():
         name, _ = target.split(":", 1)
-        if name in SKIP:
+        if name in SKIP and not (name == "eclipse-temurin" and not tag.endswith("-jammy")):
             continue
         cands = []  # (kind, new tag)
         if len(parse_tag(tag)[1] if parse_tag(tag) else ()) >= 3:
