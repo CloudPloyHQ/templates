@@ -60,3 +60,34 @@ eclipse-temurin:8u392-b08-jre-jammy public.ecr.aws/docker/library/eclipse-temuri
 railpack-frontend:v0.44.0 ghcr.io/railwayapp/railpack-frontend:v0.44.0@sha256:ca7b4f62a572e1910cf51dc181bd5b51111a07efe6604f80536e16a9923ffae2
 railpack-builder:mise-2026.11.12 ghcr.io/railwayapp/railpack-builder:mise-2026.11.12@sha256:5cc8f5e70752265a14743cd62bf2a06751241227575b77653f7cc455ee086a33
 railpack-runtime:mise-2026.11.12 ghcr.io/railwayapp/railpack-runtime:mise-2026.11.12@sha256:ebba6b09dc4ab069333b26696c8e78477d68f381b7806a594e4a37cc8937bf44
+
+# ploypack (brain flag builder_ploy): official base images its Dockerfiles build from. brain maps
+# each by its upstream name (node:22-slim) to the mirror copy and runs ploypack with --strict-images,
+# so an app that needs a version not listed here falls back to Railpack. Add a line to support one.
+node:22-slim public.ecr.aws/docker/library/node:22-slim@sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb
+node:24-slim public.ecr.aws/docker/library/node:24-slim@sha256:f3690d9da7fcdea20facb2f14f08cbd0f6e442164d8b4bae44f11e850597b48f
+node:26-slim public.ecr.aws/docker/library/node:26-slim@sha256:0266f6c9d930c7e62881a56f737231ea23fc02b0e96703da0784a09032f71389
+bun:1-slim docker.io/oven/bun:1-slim@sha256:b780593f3e10918cbdaec3d5a08d52224b9198069a65eb47812085c2ec007643
+deno:2.9.9 docker.io/denoland/deno:2.9.9@sha256:e67caa938875cd44bfa65eb1eca61b5a3f8468da63180d0bdbec293523af3458
+caddy:2-alpine public.ecr.aws/docker/library/caddy:2-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0
+python:3.12-slim public.ecr.aws/docker/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+python:3.13-slim public.ecr.aws/docker/library/python:3.13-slim@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7
+python:3.14-slim public.ecr.aws/docker/library/python:3.14-slim@sha256:38252129834048ebaf378a26f982717f92dc6328708291e8638eb3d9c5940e58
+golang:1.25 public.ecr.aws/docker/library/golang:1.25@sha256:699337d620559a59b4a2bb298ad59611e535d2ee755a34cf2d2a98f37578dc80
+golang:1.26 public.ecr.aws/docker/library/golang:1.26@sha256:65d5c09dbab15c96ac2601955ba8041a92bebc1ccba60a5a4ddb92565566ce45
+debian:trixie-slim public.ecr.aws/docker/library/debian:trixie-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0
+rust:1-slim public.ecr.aws/docker/library/rust:1-slim@sha256:391b75c3f92c9be38199a8c5b93a4e05394f1b33e288aac99f327706f918a578
+ruby:3.3-slim public.ecr.aws/docker/library/ruby:3.3-slim@sha256:cda9dadf8f3f78c2e0021dc2932170ddf461ff1269ab96e0f931320a315c7b7c
+ruby:3.4-slim public.ecr.aws/docker/library/ruby:3.4-slim@sha256:d1495ff8630c2f86d61f9bda1b8951851f90274aa840c7e62e97876f7c4b3130
+eclipse-temurin:17-jdk public.ecr.aws/docker/library/eclipse-temurin:17-jdk@sha256:856cb055a80d60ce4277600291550129b1d000c7c86a2dcbea28d1e89a36a105
+eclipse-temurin:17-jre public.ecr.aws/docker/library/eclipse-temurin:17-jre@sha256:710c41adfe43db895d5cdc41b78f2b0764223c33c6042a990e4522c317097754
+eclipse-temurin:21-jdk public.ecr.aws/docker/library/eclipse-temurin:21-jdk@sha256:e96f80a2a47215f3bab2927bbdae032cbd0bee7a402a5efd0a6b55e8dc55771a
+eclipse-temurin:21-jre public.ecr.aws/docker/library/eclipse-temurin:21-jre@sha256:deee19a121792ea973a52def16ed7c845f981a594df0d6a2720023b0d1ea256b
+maven:3-eclipse-temurin-21 public.ecr.aws/docker/library/maven:3-eclipse-temurin-21@sha256:cb4a3b073836d89b4d9d5589abac7d3d4bf1fc68fb748a8aae5c5b31ae877f9c
+gradle:jdk21 public.ecr.aws/docker/library/gradle:jdk21@sha256:6ff88c00498d0330eb2b2c23087cbcff90b12a2c5ac07c80ad55c1fe4de0d36a
+dotnet-sdk:8.0 mcr.microsoft.com/dotnet/sdk:8.0@sha256:1b955f179b02df4f0eb5fadedaa898cbe44d620a64aab52eec72c8e91d1355b5
+dotnet-aspnet:8.0 mcr.microsoft.com/dotnet/aspnet:8.0@sha256:dccacae9e0e103b5d3ba5fbe442dd8d3316b990cd8f2ec9be0a0ec9db0c0e520
+dotnet-sdk:10.0 mcr.microsoft.com/dotnet/sdk:10.0@sha256:aff8e56307cc2389d1b07d60a2d9512402361d445be6e24630e1edf89ae50bcd
+dotnet-aspnet:10.0 mcr.microsoft.com/dotnet/aspnet:10.0@sha256:e4f02c02f087efd118ac2d279306df7ef2c686945dd9e42e53a5666564830cd7
+elixir:1.18-slim public.ecr.aws/docker/library/elixir:1.18-slim@sha256:41a435a4d67fc2cea2765986bc07a0966cafe370a6314be72038f266c55a3774
+elixir:1.19-slim public.ecr.aws/docker/library/elixir:1.19-slim@sha256:0b6fc4d7a4ac81277d6758118ba5d91a611236e4e2d69ac0f5a4e969ec8e1009
