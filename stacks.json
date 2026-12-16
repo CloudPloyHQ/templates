@@ -3,7 +3,7 @@
   "stacks": [
     {
       "id": "laravel",
-      "name": "Laravel",
+      "name": "Laravel PHP",
       "language": "PHP",
       "runtime": "php",
       "confidence": "high",
