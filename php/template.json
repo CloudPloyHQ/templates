@@ -22,8 +22,8 @@
   "start_command": "supervisord -c /opt/docker/etc/supervisor.conf",
   "placeholders": {
     "PHP_IMAGE": "ghcr.io/cloudployhq/php-nginx:8.4-alpine, pinned by digest",
-    "COMPOSER_IMAGE": "ghcr.io/cloudployhq/composer:2.11.2, pinned by digest",
-    "NODE_APK_PACKAGES": "exact Alpine nodejs and npm versions",
+    "COMPOSER_IMAGE": "ghcr.io/cloudployhq/composer:2.11.3, pinned by digest",
+    "NODE_APK_PACKAGES": "Alpine nodejs and npm, one major each (apk ~, e.g. nodejs~24 npm~11), not exact versions: the image is pinned by digest but apk reads the live Alpine index",
     "DOC_ROOT": "the framework's doc_root",
     "DOC_ROOT_NOTE": "a comment naming the public directory",
     "EXTRA_WRITABLE_DIRS": "a RUN line making extra_writable_dirs writable, or nothing",
