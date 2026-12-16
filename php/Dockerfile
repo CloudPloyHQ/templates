@@ -6,8 +6,11 @@ COPY --from={COMPOSER_IMAGE} /usr/bin/composer /usr/local/bin/composer
 # subpackage that npm pulls in clashes with the image's older python3 (2026-11-23).
 # Only the running Alpine release's repositories are read: the image also lists Alpine 3.20
 # community, whose old index has versions apk 3 cannot parse ("The indexes contain broken
-# packages", 2026-12-16). A list without the release's lines is used whole.
-RUN v=$(cut -d. -f1,2 /etc/alpine-release) && grep "/v$v/" /etc/apk/repositories > /tmp/apk-repos \
+# packages", 2026-12-16). Unless the release has both its main and community lines, the whole
+# list is used.
+RUN v=$(cut -d. -f1,2 /etc/alpine-release | sed 's/\./\\./g') \
+        && grep "/v$v/" /etc/apk/repositories > /tmp/apk-repos \
+        && grep -q "/v$v/main" /tmp/apk-repos && grep -q "/v$v/community" /tmp/apk-repos \
         || cp /etc/apk/repositories /tmp/apk-repos; \
     apk add --no-cache --repositories-file /tmp/apk-repos --upgrade python3 python3-pyc python3-pycache-pyc0 {NODE_APK_PACKAGES} && \
     rm /tmp/apk-repos
