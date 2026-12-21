@@ -8,7 +8,7 @@ traefik:v3.7.19 public.ecr.aws/docker/library/traefik:v3.7.19@sha256:aa942a00bce
 
 # php/Dockerfile: the PHP base and the Composer binary
 php-nginx:8.4-alpine docker.io/webdevops/php-nginx:8.4-alpine@sha256:d8b44b89be2234cab8e5f3c35b34b65c2a6b3b88cd2d7e05a53cf5129011967c
-composer:2.11.3 public.ecr.aws/docker/library/composer:2.11.3@sha256:5b2137f112f939a92788ceb5e55f54859d9dbf467a44037cf7760bdda949f365
+composer:2.11.4 public.ecr.aws/docker/library/composer:2.11.4@sha256:e9b7acaf51666397cca0df2e570b7e1bf01a3bb8154737244025b6e215baaa0e
 
 # Databases
 postgres:17 public.ecr.aws/docker/library/postgres:17@sha256:97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9
