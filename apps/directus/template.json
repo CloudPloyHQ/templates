@@ -2,7 +2,7 @@
   "id": "directus",
   "name": "Directus",
   "description": "The official Directus image with a Postgres database, its uploads on a lasting volume and an HTTPS address. Signs in with admin@example.com and the password shown to the team's owners and admins in the console; change the email in Directus after the first sign-in.",
-  "image": "{{registry}}/directus:12.7.0@sha256:f197911d949a37d882f781b0381955b851c86625435014cd67bdaf3eabcff2a7",
+  "image": "{{registry}}/directus:12.8.0@sha256:6bb943bdbcbce928bde9e58c7c66c93e939f2178b4731eba3e6ca2d1aeae5365",
   "port": 8055,
   "volume": "/directus/uploads",
   "database": "postgres",
